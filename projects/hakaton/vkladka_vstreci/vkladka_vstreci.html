@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="vkladka_hakaton.css">
+    <link rel="stylesheet" href="meropriyatiya.css">
+    <title>IT.Мероприятия</title>
+</head>
+<body>
+    <header class="header">
+        <a href="../glavnaya.html" class="header-logo" aria-label="На главную">
+            <img src="logo.png" alt="IT.Москва">
+        </a>
+        <div class="header-search-bar">
+            <input type="search" class="header-search-input" placeholder="Поиск по сайту...">
+        </div>
+        <div class="header-right">
+            <button class="header-search-toggle" type="button" aria-label="Поиск по сайту"></button>
+            <span class="header-username">Мастеров М.П.</span>
+            <div class="header-avatar"></div>
+        </div>
+    </header>
+
+    <!-- PC версия с сайдбаром -->
+    <div class="main-layout">
+        <!-- Левый сайдбар с навигацией -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <p class="welcome">
+                    <span>ДОБРО ПОЖАЛОВАТЬ В</span>
+                    <span>МИР МЕРОПРИЯТИЙ IT.МОСКВА</span>
+                </p>
+
+                <a href="../glavnaya.html" class="cabinet"><span class="chevron-l">&lt;</span> Личный кабинет</a>
+                <p class="section-label">С записью:</p>
+                <div class="cards">
+                    <a href="vkladka_hakaton.html" class="cartochka-hakatona">Хакатоны <span class="chevron-r">></span></a>
+                    <a href="#" class="card">Чемпионаты <span class="chevron-r">></span></a>
+                    <a href="#" class="card">Киберспорт <span class="chevron-r">></span></a>
+                </div>
+                <p class="section-label">Без записи:</p>
+                <div class="cards cards-bez-zapisi">
+                    <details class="card-with-dropdown">
+                        <summary class="card-head">Встречи <span class="chevron-r">></span></summary>
+                        <div class="card-drop-inner">
+                            <article class="event-card">
+                                <div class="event-card-photo event-card-photo-with-title">
+                                    <img src="Gorbunov.jpg" alt="Встреча с директором">
+                                    <div class="event-card-title-overlay">
+                                        <span class="event-card-title-text">Встреча с директором IT.Москва</span>
+                                    </div>
+                                </div>
+                                <p class="event-card-date">01.02.2026 в 11.00<br>116 каб.</p>
+                            </article>
+                            <article class="event-card">
+                                <h3 class="event-card-title"><a href="#">Лекция по хакатону</a></h3>
+                                <div class="event-card-photo event-card-photo-placeholder">«фото»</div>
+                                <p class="event-card-date">10.11.2090 в 13.00</p>
+                            </article>
+                        </div>
+                    </details>
+                    <details class="card-with-dropdown">
+                        <summary class="card-head">Мастер-классы <span class="chevron-r">></span></summary>
+                        <div class="card-drop-inner">
+                            <article class="event-card">
+                                <h3 class="event-card-title">Разработка игр</h3>
+                                <div class="event-card-photo event-card-photo-placeholder">«фото»</div>
+                                <p class="event-card-date">Дата: —</p>
+                            </article>
+                            <article class="event-card">
+                                <h3 class="event-card-title">AI-инструменты</h3>
+                                <div class="event-card-photo event-card-photo-placeholder">«фото»</div>
+                                <p class="event-card-date">Дата: —</p>
+                            </article>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </aside>
+
+<!-- Основной контент по центру -->
+<main class="main-content">
+    <div class="pc-cards-container">
+        <div class="event-card pc-card">
+            <div class="event-card-content">
+                <h3 class="event-title">WEB CLASH OF TEAMS</h3>
+                <div class="event-photo"></div>
+            </div>
+            <div class="event-card-actions">
+                <button class="register-btn">Записаться</button>
+                <details class="event-details">
+                    <summary class="details-btn"><span class="details-label-open">Подробнее</span><span class="details-label-close">Свернуть</span></summary>
+                    <div class="event-description">Описание мероприятия.</div>
+                </details>
+            </div>
+        </div>
+        <div class="event-card pc-card">
+            <div class="event-card-content">
+                <h3 class="event-title">Название 2</h3>
+                <div class="event-photo">Фото</div>
+            </div>
+            <div class="event-card-actions">
+                <button class="register-btn">Записаться</button>
+                <details class="event-details">
+                    <summary class="details-btn"><span class="details-label-open">Подробнее</span><span class="details-label-close">Свернуть</span></summary>
+                    <div class="event-description">Описание второго мероприятия.</div>
+                </details>
+            </div>
+        </div>
+        <div class="event-card pc-card">
+            <div class="event-card-content">
+                <h3 class="event-title">Название 3</h3>
+                <div class="event-photo">Фото</div>
+            </div>
+            <div class="event-card-actions">
+                <button class="register-btn">Записаться</button>
+                <details class="event-details">
+                    <summary class="details-btn"><span class="details-label-open">Подробнее</span><span class="details-label-close">Свернуть</span></summary>
+                    <div class="event-description">Описание третьего мероприятия.</div>
+                </details>
+            </div>
+        </div>
+        <div class="event-card pc-card">
+            <div class="event-card-content">
+                <h3 class="event-title">Название 4</h3>
+                <div class="event-photo">Фото</div>
+            </div>
+            <div class="event-card-actions">
+                <button class="register-btn">Записаться</button>
+                <details class="event-details">
+                    <summary class="details-btn"><span class="details-label-open">Подробнее</span><span class="details-label-close">Свернуть</span></summary>
+                    <div class="event-description">Описание четвёртого мероприятия.</div>
+                </details>
+            </div>
+        </div>
+    </div>
+</main>
+    </div>
+
+    <!-- Мобильная версия с карточками -->
+    <div class="mobile-cards">
+        <p class="welcome">
+            <span>ДОБРО ПОЖАЛОВАТЬ В</span>
+            <span>МИР МЕРОПРИЯТИЙ IT.МОСКВА</span>
+        </p>
+        <a href="../meroptiyatiya.html" class="cabinet"><span class="chevron-l">&lt;</span> Разделы</a>
+        <div class="event-card">
+            <div class="event-card-content">
+                <h3 class="event-title">WEB CLASH OF TEAMS</h3>
+                <div class="event-photo"></div>
+            </div>
+            <div class="event-card-actions">
+                <button class="register-btn">Записаться</button>
+                <details class="event-details">
+                    <summary class="details-btn"><span class="details-label-open">Подробнее</span><span class="details-label-close">Свернуть</span></summary>
+                    <div class="event-description">Описание мероприятия.</div>
+                </details>
+            </div>
+        </div>
+        <div class="event-card">
+            <div class="event-card-content">
+                <h3 class="event-title">Название 2</h3>
+                <div class="event-photo">Фото</div>
+            </div>
+            <div class="event-card-actions">
+                <button class="register-btn">Записаться</button>
+                <details class="event-details">
+                    <summary class="details-btn"><span class="details-label-open">Подробнее</span><span class="details-label-close">Свернуть</span></summary>
+                    <div class="event-description">Описание второго мероприятия.</div>
+                </details>
+            </div>
+        </div>
+        <div class="event-card">
+            <div class="event-card-content">
+                <h3 class="event-title">Название 3</h3>
+                <div class="event-photo">Фото</div>
+            </div>
+            <div class="event-card-actions">
+                <button class="register-btn">Записаться</button>
+                <details class="event-details">
+                    <summary class="details-btn"><span class="details-label-open">Подробнее</span><span class="details-label-close">Свернуть</span></summary>
+                    <div class="event-description">Описание третьего мероприятия.</div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">IT.МОСКВА</div>
+            <p class="footer-slogan">Стань частью<br>умного города</p>
+            <div class="footer-links">
+                <a href="#">О проекте</a>
+                <a href="#">Контакты</a>
+                <a href="#">Партнерам</a>
+            </div>
+            <hr>
+            <div class="footer-bottom">
+                <span>IT.MOCKBA © 2025</span>
+                <span>Все права защищены</span>
+            </div>
+        </div>
+    </footer>
+    <script src="../script.js"></script>
+</body>
+</html>

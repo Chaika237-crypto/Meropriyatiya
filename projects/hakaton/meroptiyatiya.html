@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="meropriyatiya.css">
+    <title>IT.Мероприятия</title>
+</head>
+<body>
+    <header class="header">
+        <a href="glavnaya.html" class="header-logo" aria-label="На главную">
+            <img src="logo.png" alt="IT.Москва">
+        </a>
+        <nav class="header-nav header-nav-pc">
+            <div class="header-nav-dropdown">
+                <button type="button" class="header-nav-link" aria-expanded="false" aria-haspopup="true">
+                    Расписание <span class="header-nav-arrow">▼</span>
+                </button>
+                <div class="header-nav-dropdown-menu">
+                    <a href="#">Миллионщикова</a>
+                    <a href="#">Коломенская</a>
+                    <a href="#">Судостроительная</a>
+                    <a href="#">IT.Бирюлево</a>
+                    <a href="#">Проспект Вернадского</a>
+                    <a href="#">Очно-заочные</a>
+                    <a href="#">ЭВМ</a>
+                </div>
+            </div>
+            <a href="#" class="header-nav-link">Заказать справку</a>
+            <a href="#" class="header-nav-link">Доп. образование</a>
+            <a href="meroptiyatiya.html" class="header-nav-link">Мероприятия</a>
+        </nav>
+        <div class="header-search-bar">
+            <input type="search" class="header-search-input" placeholder="Поиск по сайту...">
+        </div>
+        <div class="header-right">
+            <button class="header-search-toggle" type="button" aria-label="Поиск по сайту"></button>
+            <span class="header-username">Мастеров М.П.</span>
+            <div class="header-avatar"></div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- Левый сайдбар с навигацией -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <p class="welcome">
+                    <span>ДОБРО ПОЖАЛОВАТЬ В</span>
+                    <span>МИР МЕРОПРИЯТИЙ IT.МОСКВА</span>
+                </p>
+
+                <a href="glavnaya.html" class="cabinet"><span class="chevron-l">&lt;</span> Личный кабинет</a>
+
+                <p class="section-label">С записью:</p>
+                <div class="cards">
+                    <a href="vkladka_hakaton/vkladka_hakaton.html" class="card">Хакатоны <span class="chevron-r">&gt;</span></a>
+                    <a href="vkladka_chempionati/vkladka_chempion.html" class="card">Чемпионаты <span class="chevron-r">&gt;</span></a>
+                    <a href="vkladka_cypersport/vkladka_cybersport.html" class="card">Киберспорт <span class="chevron-r">&gt;</span></a>
+                </div>
+                <p class="section-label">Без записи:</p>
+                <div class="cards cards-bez-zapisi">
+                    <details class="card-with-dropdown">
+                        <summary class="card-head">Встречи <span class="chevron-r">&gt;</span></summary>
+                        <div class="card-drop-inner">
+                            <article class="event-card">
+                                <div class="event-card-photo event-card-photo-with-title">
+                                    <img src="Gorbunov.jpg" alt="Встреча с директором">
+                                    <div class="event-card-title-overlay">
+                                        <span class="event-card-title-text">Встреча с директором IT.Москва</span>
+                                    </div>
+                                </div>
+                                <p class="event-card-date">01.02.2026 в 11.00<br>116 каб.</p>
+                            </article>
+                            <article class="event-card">
+                                <h3 class="event-card-title"><a href="#">Лекция по хакатону</a></h3>
+                                <div class="event-card-photo event-card-photo-placeholder">«фото»</div>
+                                <p class="event-card-date">10.11.2090 в 13.00</p>
+                            </article>
+                        </div>
+                    </details>
+                    <details class="card-with-dropdown">
+                        <summary class="card-head">Мастер-классы <span class="chevron-r">&gt;</span></summary>
+                        <div class="card-drop-inner">
+                            <article class="event-card">
+                                <h3 class="event-card-title">Разработка игр</h3>
+                                <div class="event-card-photo event-card-photo-placeholder">«фото»</div>
+                                <p class="event-card-date">Дата: —</p>
+                            </article>
+                            <article class="event-card">
+                                <h3 class="event-card-title">AI-инструменты</h3>
+                                <div class="event-card-photo event-card-photo-placeholder">«фото»</div>
+                                <p class="event-card-date">Дата: —</p>
+                            </article>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Админ-панель (только для разработчика) -->
+                <div id="admin-panel-section" class="admin-section hidden">
+                    <p class="section-label">Администрирование:</p>
+                    <div class="cards">
+                        <a href="#" class="card admin-card" onclick="showAdminPanel(event)">
+                            Админ-панель <span class="chevron-r">&gt;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основной контент по центру -->
+        <main class="main-content">
+            <div class="center-card" id="default-content">
+                <div class="center-card-content">
+                    <div class="center-card-icon">✨</div>
+                    <h2 class="center-card-title">Пожалуйста, выберите, какой раздел вас интересует</h2>
+                    <p class="center-card-subtitle">Все мероприятия распределены по категориям для вашего удобства</p>
+                </div>
+            </div>
+
+            <!-- Админ-панель (скрыта по умолчанию) -->
+            <div id="admin-panel-content" class="admin-panel-container hidden">
+                <div class="admin-panel">
+                    <div class="admin-header">
+                        <h2>Админ-панель разработчика</h2>
+                        <button class="admin-close-btn" onclick="hideAdminPanel()">✕</button>
+                    </div>
+
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" onclick="switchAdminTab('dashboard')">Дашборд</button>
+                        <button class="admin-tab" onclick="switchAdminTab('users')">Пользователи</button>
+                        <button class="admin-tab" onclick="switchAdminTab('events')">Мероприятия</button>
+                        <button class="admin-tab" onclick="switchAdminTab('settings')">Настройки</button>
+                        <button class="admin-tab" onclick="switchAdminTab('logs')">Логи</button>
+                    </div>
+
+                    <div class="admin-content">
+                        <!-- Дашборд -->
+                        <div id="admin-dashboard" class="admin-tab-content active">
+                            <div class="admin-stats">
+                                <div class="admin-stat-card">
+                                    <h3>Всего пользователей</h3>
+                                    <p class="stat-number" id="stat-users">0</p>
+                                </div>
+                                <div class="admin-stat-card">
+                                    <h3>Активных мероприятий</h3>
+                                    <p class="stat-number" id="stat-events">0</p>
+                                </div>
+                                <div class="admin-stat-card">
+                                    <h3>Записей на мероприятия</h3>
+                                    <p class="stat-number" id="stat-registrations">0</p>
+                                </div>
+                                <div class="admin-stat-card">
+                                    <h3>Система</h3>
+                                    <p class="stat-number" id="stat-system">Онлайн</p>
+                                </div>
+                            </div>
+                            <div class="admin-quick-actions">
+                                <h3>Быстрые действия</h3>
+                                <div class="quick-actions-grid">
+                                    <button class="quick-action-btn" onclick="adminCreateEvent()">Создать мероприятие</button>
+                                    <button class="quick-action-btn" onclick="adminViewUsers()">Просмотр пользователей</button>
+                                    <button class="quick-action-btn" onclick="adminBackup()">Создать резервную копию</button>
+                                    <button class="quick-action-btn" onclick="adminClearCache()">Очистить кэш</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Пользователи -->
+                        <div id="admin-users" class="admin-tab-content">
+                            <div class="admin-section-header">
+                                <h3>Управление пользователями</h3>
+                                <button class="admin-btn-primary" onclick="adminAddUser()">Добавить пользователя</button>
+                            </div>
+                            <div class="admin-table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>ФИО</th>
+                                            <th>Роль</th>
+                                            <th>Группа</th>
+                                            <th>Статус</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="users-table-body">
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Мастеров Максим Павлович</td>
+                                            <td>Студент</td>
+                                            <td>1ИП-6-25</td>
+                                            <td><span class="status-badge active">Активен</span></td>
+                                            <td>
+                                                <button class="admin-btn-small" onclick="adminEditUser(1)">Редактировать</button>
+                                                <button class="admin-btn-small danger" onclick="adminDeleteUser(1)">Удалить</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Мероприятия -->
+                        <div id="admin-events" class="admin-tab-content">
+                            <div class="admin-section-header">
+                                <h3>Управление мероприятиями</h3>
+                                <button class="admin-btn-primary" onclick="adminCreateEvent()">Создать мероприятие</button>
+                            </div>
+                            <div class="admin-table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Название</th>
+                                            <th>Вкладка</th>
+                                            <th>Тип</th>
+                                            <th>Дата</th>
+                                            <th>Участников</th>
+                                            <th>Статус</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="events-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Настройки -->
+                        <div id="admin-settings" class="admin-tab-content">
+                            <h3>Настройки системы</h3>
+                            <div class="admin-settings-form">
+                                <div class="admin-setting-item">
+                                    <label>Название сайта</label>
+                                    <input type="text" value="IT.Москва" class="admin-input">
+                                </div>
+                                <div class="admin-setting-item">
+                                    <label>Email администратора</label>
+                                    <input type="email" value="admin@it.moscow" class="admin-input">
+                                </div>
+                                <div class="admin-setting-item">
+                                    <label>Максимум участников на мероприятие</label>
+                                    <input type="number" value="50" class="admin-input">
+                                </div>
+                                <div class="admin-setting-item">
+                                    <label>
+                                        <input type="checkbox" checked> Разрешить регистрацию на мероприятия
+                                    </label>
+                                </div>
+                                <div class="admin-setting-item">
+                                    <label>
+                                        <input type="checkbox" checked> Уведомления по email
+                                    </label>
+                                </div>
+                                <div class="admin-setting-item">
+                                    <label>Одобренные администраторы (ID)</label>
+                                    <div id="admin-approved-ids" class="admin-input" style="cursor: default;"></div>
+                                </div>
+                                <button class="admin-btn-primary" onclick="adminSaveSettings()">Сохранить настройки</button>
+                            </div>
+                        </div>
+
+                        <!-- Логи -->
+                        <div id="admin-logs" class="admin-tab-content">
+                            <div class="admin-section-header">
+                                <h3>Системные логи</h3>
+                                <button class="admin-btn-secondary" onclick="adminRefreshLogs()">Обновить</button>
+                                <button class="admin-btn-secondary" onclick="adminClearLogs()">Очистить</button>
+                            </div>
+                            <div class="admin-logs-container">
+                                <div class="log-entry">
+                                    <span class="log-time">[2026-02-11 14:30:25]</span>
+                                    <span class="log-level info">INFO</span>
+                                    <span class="log-message">Пользователь Мастеров М.П. зарегистрировался на мероприятие "Хакатон IT.Москва"</span>
+                                </div>
+                                <div class="log-entry">
+                                    <span class="log-time">[2026-02-11 14:25:10]</span>
+                                    <span class="log-level warning">WARNING</span>
+                                    <span class="log-message">Попытка доступа к админ-панели без прав разработчика</span>
+                                </div>
+                                <div class="log-entry">
+                                    <span class="log-time">[2026-02-11 14:20:05]</span>
+                                    <span class="log-level success">SUCCESS</span>
+                                    <span class="log-message">Система успешно запущена</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">IT.МОСКВА</div>
+            <p class="footer-slogan">Стань частью<br>умного города</p>
+            <div class="footer-links">
+                <a href="#">О проекте</a>
+                <a href="#">Контакты</a>
+                <a href="#">Партнерам</a>
+            </div>
+            <hr>
+            <div class="footer-bottom">
+                <span>IT.MOCKBA © 2025</span>
+                <span>Все права защищены</span>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="admin-panel.js"></script>
+</body>
+</html>

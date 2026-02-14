@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Регистрация (форма)</title>
+    <style>
+        /* Дополнительные иконки */
+        .icon {
+            display: inline-block;
+            font-size: 20px;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Информация из профиля -->
+        <div class="profile-info">
+            <h3 style="background: none; -webkit-text-fill-color: #5582FF; color: #5582FF;">Информация из вашего профиля</h3>
+            <!--ЭТУ ЧАСТЬ ЕГОР ВОЗЬМЕТ БЭКЭНДОМ ИЗ ДРУГОГО САЙТА ЧЕРЕЗ ЛИЧНЫЙ КАБИНет-->
+            <div class="profile-detail">
+                <div class="profile-label">ФИО:</div>
+                <div class="profile-value" id="profile-name">Иванов Иван Иванович</div>
+            </div>
+            <div class="profile-detail">
+                <div class="profile-label">Группа:</div>
+                <div class="profile-value" id="profile-group">ПИ-202</div>
+            </div>
+        </div>
+        
+        <!-- Форма регистрации -->
+        <div class="form-container">
+            <h1 class="text-register" style="background: none; -webkit-text-fill-color: #5582FF; color: #5582FF;">
+                Регистрация на "WEB CLASH OF TEAMS"
+            </h1>
+            <p class="subtitle">Форму должен заполнять только капитан команду или заполнять форму должен только тот кто ищет команду</p>
+            <form id="registrationForm">
+                <!-- Вопрос 1: Название команды (только для тех, у кого есть команда) -->
+                <div id="teamNameSection" class="form-section hidden">
+                    <h2>1.1 Название команды</h2>
+                    <div class="form-group">
+                        <input type="text" id="teamName" placeholder="Введите креативное название вашей команды">
+                    </div>
+                </div>
+                
+                <!-- Вопрос 2: Есть ли команда -->
+                <div class="form-section">
+                    <h2>1. Есть ли у вас команда?</h2>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="hasTeamYes" name="hasTeam" value="yes" required>
+                            <label for="hasTeamYes">Да, есть</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="hasTeamNo" name="hasTeam" value="no" required>
+                            <label for="hasTeamNo">Нет</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Блок для тех, у кого ЕСТЬ команда -->
+                <div id="hasTeamSection" class="hidden">
+                    <div class="form-section">
+                        <h2>2. Информация о членах команды</h2>
+                        <p style="color: #B0B0B0; margin-bottom: 20px; font-size: 14px; line-height: 1.6;">Укажите ФИО и группу каждого участника (капитан - тот кто заполняет форму).<br><strong>Форма заполняется 1 раз и только капитаном команды</strong></p>
+                        
+                        <div id="teamMembers">
+                            <div class="member-item">
+                                <div class="member-header">
+                                    <div class="member-title">Капитан команды</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="member1Name">ФИО</label>
+                                    <input type="text" id="member1Name" placeholder="Введите ФИО участника" value="Иванов Иван Иванович" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="member1Group">Группа</label>
+                                    <input type="text" id="member1Group" placeholder="Введите группу участника" value="ПИ-202" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" id="addMemberBtn" class="add-member-btn">
+                            <span>+</span> Добавить участника команды
+                        </button>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h2>3. Нужен ли вам кто-то в команду еще?</h2>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="needMoreYes" name="needMore" value="yes">
+                                <label for="needMoreYes">Да</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="needMoreNo" name="needMore" value="no">
+                                <label for="needMoreNo">Нет</label>
+                            </div>
+                        </div>
+                        
+                        <div id="needMoreSection" class="hidden" style="margin-top: 25px;">
+                            <label style="color: #E5E7EB; font-size: 15px; margin-bottom: 15px; display: block;">Кого именно? (отметьте нужные варианты)</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="roleFrontend" name="neededRoles" value="Frontend">
+                                    <label for="roleFrontend">Frontend-разработчик</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="roleBackend" name="neededRoles" value="Backend">
+                                    <label for="roleBackend">Backend-разработчик</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="roleDesigner" name="neededRoles" value="Designer">
+                                    <label for="roleDesigner">Дизайнер</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h2>4. Телеграмм капитана (для связи)</h2>
+                        <div class="form-group">
+                            <input type="text" id="captainTelegram" placeholder="@username или номер телефона" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Блок для тех, у кого НЕТ команды -->
+                <div id="noTeamSection" class="hidden">
+                    <div class="form-section">
+                        <h2>2. Собираешься ли ты искать команду?</h2>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="searchTeamYes" name="searchTeam" value="yes">
+                                <label for="searchTeamYes">Да</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="searchTeamNo" name="searchTeam" value="no">
+                                <label for="searchTeamNo">Нет</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Если собирается искать команду -->
+                    <div id="searchTeamSection" class="hidden">
+                        <div class="form-section">
+                            <h2>3. Какая у тебя спецификация?</h2>
+                            <div class="form-group">
+                                <select id="specialization">
+                                    <option value="">Выберите специализацию</option>
+                                    <option value="Frontend">Frontend-разработчик</option>
+                                    <option value="Backend">Backend-разработчик</option>
+                                    <option value="Fullstack">Fullstack-разработчик</option>
+                                    <option value="Designer">Дизайнер</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h2>4. Опыт и навыки</h2>
+                            <p style="color: #B0B0B0; margin-bottom: 15px; font-size: 14px; line-height: 1.6;">Опиши свои навыки и опыт участия в проектах. Это поможет капитанам команд понять, подходишь ли ты им.</p>
+                            <div class="form-group">
+                                <textarea id="skillsAndExperience" placeholder="Опиши свои навыки, технологии, которыми владеешь, и проекты, в которых участвовал..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Если НЕ собирается искать команду -->
+                    <div id="noSearchTeamSection" class="hidden">
+                        <div class="form-section">
+                            <h2>3. Контакт для связи</h2>
+                            <div class="form-group">
+                                <label for="userTelegram">Ваш Telegram для связи</label>
+                                <input type="text" id="userTelegram" placeholder="@username или номер телефона">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">Отправить заявку на хакатон</button>
+                <div id="message" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Фоновый декоративный блок с иллюстрациями -->
+    <div class="background-art"></div>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">IT.МОСКВА</div>    
+            <div class="footer-bottom">
+                <div>© 2026 IT.Москва. Все права защищены.</div>
+                <div>Разработано с для IT.Москва</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

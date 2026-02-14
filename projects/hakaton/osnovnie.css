@@ -1,0 +1,1030 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { 
+    height: 100%; 
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #2C2C2C;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Боковая навигация - ДЕСКТОП */
+.sidebar {
+    width: 260px;
+    background: #38383A;
+    color: #fff;
+    padding: 24px 16px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 20px 20px 0;
+}
+
+.sidebar .logo {
+    padding: 0 12px 20px;
+    display: block;
+}
+
+.sidebar .logo img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Десктоп: карточки навигации */
+.sidebar-nav-desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-nav-desktop .sidebar-nav-card-d {
+    background: rgba(74, 74, 74, 0.8);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav-desktop .sidebar-nav-card-d:hover {
+    background: rgba(85, 130, 255, 0.5);
+    border-color: rgba(85, 130, 255, 0.5);
+}
+
+.sidebar-nav-desktop .sidebar-nav-card-d a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav-desktop .sidebar-nav-card-d a::after {
+    content: '›';
+    font-size: 1.1rem;
+    color: #CCCCCC;
+}
+
+.sidebar-nav-desktop .sidebar-nav-card-d a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-nav-desktop .sidebar-nav-card-d a + a {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Верхняя шапка */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 24px;
+    background: #38383A;
+    border-radius: 24px;
+    margin: 12px 24px 12px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-logo {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2F3136;
+}
+
+.header-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-search-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid #4a4a4c;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #9ca3af;
+    flex-shrink: 0;
+}
+
+.header-search-toggle::before {
+    content: "🔍";
+    font-size: 16px;
+}
+
+.header-username {
+    font-size: 14px;
+    color: #E5E7EB;
+    white-space: nowrap;
+}
+
+.header-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(85, 130, 255, 0.9);
+    flex-shrink: 0;
+}
+
+.header-search-bar {
+    display: none;
+    flex: 1;
+    display: none;
+    justify-content: center;
+}
+
+.header-search-bar--open {
+    display: flex;
+}
+
+.header-search-input {
+    width: 100%;
+    max-width: 480px;
+    height: 40px;
+    border-radius: 20px;
+    border: 1px solid #4a4a4c;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 0 16px;
+    font-size: 14px;
+    color: #fff;
+    outline: none;
+}
+
+.header-search-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Основной контент */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #2C2C2C;
+}
+
+.content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.content h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: rgba(85, 130, 255, 0.5);
+    margin-bottom: 16px;
+}
+
+.content > p {
+    font-size: 16px;
+    color: #B0B0B0;
+    margin-bottom: 30px;
+}
+
+/* Профиль на главной - ДЕСКТОП */
+.profile-section {
+    background: rgba(74, 74, 74, 0.8);
+    border-radius: 20px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    max-width: 600px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6B5BFF 0%, #4A90D9 100%);
+    flex-shrink: 0;
+}
+
+.profile-name {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.profile-role {
+    color: rgba(85, 130, 255, 0.5);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.profile-group {
+    font-size: 15px;
+    color: #B0B0B0;
+    background: rgba(107, 91, 255, 0.1);
+    padding: 6px 14px;
+    border-radius: 10px;
+    display: inline-block;
+    line-height: 1.2;
+}
+
+/* Карточки меню - ДЕСКТОП */
+.menu-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+}
+
+.menu-card {
+    background: rgba(74, 74, 74, 0.8);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.menu-card:hover {
+    background: rgba(107, 91, 255, 0.2);
+    transform: translateY(-5px);
+    border-color: rgba(107, 91, 255, 0.3);
+    box-shadow: 0 10px 20px rgba(107, 91, 255, 0.2);
+}
+
+.menu-card a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.menu-card a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-card a + a {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-card a::after {
+    content: '›';
+    font-size: 1.25rem;
+    color: #9ca3af;
+    font-weight: bold;
+}
+
+/* Центральная карточка как в мероприятиях - ТОЛЬКО ДЛЯ ПК (ПУСТАЯ) */
+.center-card {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    margin: 0 auto 40px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.center-card-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 60px 40px;
+    background: rgba(56, 56, 58, 0.95);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(107, 91, 255, 0.4);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 80px rgba(107, 91, 255, 0.2),
+        inset 0 0 30px rgba(255, 255, 255, 0.05);
+    transform: translateY(0);
+    animation: float 4s ease-in-out infinite;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Фоновый узор для центральной карточки */
+.center-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: 
+        radial-gradient(circle at 15% 85%, rgba(107, 91, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 15%, rgba(74, 144, 217, 0.15) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.02) 10px, rgba(255, 255, 255, 0.02) 20px),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path d="M50,100 C50,70 70,50 100,50 C130,50 150,70 150,100 C150,130 130,150 100,150 C70,150 50,130 50,100 Z" fill="none" stroke="rgba(107,91,255,0.1)" stroke-width="2"/><polygon points="65,60 135,100 65,140" fill="none" stroke="rgba(255,204,0,0.1)" stroke-width="3"/><rect x="140" y="75" width="20" height="50" fill="rgba(0,200,83,0.1)"/><circle cx="30" cy="30" r="8" fill="rgba(255,59,48,0.1)"/><circle cx="170" cy="170" r="10" fill="rgba(0,122,255,0.1)"/><path d="M180,50 L190,40 L195,45 L185,55 Z" fill="rgba(255,149,0,0.1)"/></svg>');
+    background-size: 300px;
+    background-position: center;
+    opacity: 0.4;
+    z-index: 1;
+    border-radius: 40px;
+    filter: blur(5px);
+}
+
+.center-card-icon {
+    font-size: 60px;
+    margin-bottom: 25px;
+    animation: pulse 2.5s ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(107, 91, 255, 0.5);
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 10px rgba(107, 91, 255, 0.3));
+    }
+    50% { 
+        opacity: 0.9; 
+        transform: scale(1.1) rotate(5deg);
+        filter: drop-shadow(0 0 20px rgba(107, 91, 255, 0.6));
+    }
+}
+
+.center-card-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    background: linear-gradient(135deg, #6B5BFF 0%, #4A90D9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.center-card-subtitle {
+    font-size: 18px;
+    color: #B0B0B0;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.center-card-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.feature:hover {
+    background: rgba(107, 91, 255, 0.2);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.feature-icon {
+    font-size: 32px;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(107, 91, 255, 0.2);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.feature:hover .feature-icon {
+    background: rgba(107, 91, 255, 0.4);
+    transform: rotate(10deg);
+}
+
+.feature-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Бургер-кнопка (скрыта на десктопе) */
+.burger {
+    display: none;
+}
+
+/* Подвал */
+.footer {
+    background: #2F3136;
+    color: #FFFFFF;
+    padding: 20px 28px 18px;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.footer-brand {
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+
+.footer-cabinet {
+    color: #B0B0B0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-cabinet:hover {
+    color: #6B5BFF;
+}
+
+.footer-slogan {
+    font-weight: bold;
+    font-size: 16px;
+    text-align: left;
+    margin: 0 0 20px;
+    line-height: 1.35;
+    color: #FFFFFF;
+}
+
+.footer-divider {
+    border: none;
+    height: 1px;
+    background: #6E7073;
+    margin: 0 0 16px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: normal;
+    font-size: 14px;
+}
+
+.footer-copy,
+.footer-rights {
+    color: #B0B0B0;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+@media (max-width: 768px) {
+    body {
+        background: #2C2C2C;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 100;
+        width: 320px;
+        max-width: 85vw;
+        background: #38383A;
+        overflow-y: auto;
+        padding: 20px 16px;
+        flex-direction: column;
+        border-radius: 0;
+    }
+
+    .sidebar.open {
+        display: flex;
+    }
+
+    /* Поисковая строка в сайдбаре */
+    .sidebar-search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid #5a5a5c;
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 24px;
+    }
+
+    .sidebar-search input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 15px;
+        outline: none;
+    }
+
+    .sidebar-search input::placeholder {
+        color: #888;
+    }
+
+    .sidebar-search-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #6B5BFF;
+        flex-shrink: 0;
+    }
+
+    .sidebar-close {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 24px;
+        height: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .sidebar-close span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: #fff;
+        border-radius: 1px;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .sidebar-close.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .sidebar-close.open span:nth-child(2) { opacity: 0; }
+    .sidebar-close.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Профиль в сайдбаре - УВЕЛИЧЕНА КАРТОЧКА ГРУППЫ */
+    .sidebar-profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0 25px;
+    }
+
+    .sidebar-profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6B5BFF 0%, #4A90D9 100%);
+        margin-bottom: 12px;
+    }
+
+    .sidebar-profile-name {
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 2px;
+        line-height: 1.2;
+    }
+
+    .sidebar-profile-role {
+        color: #6B5BFF;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        line-height: 1.2;
+    }
+
+    /* УВЕЛИЧЕННАЯ КАРТОЧКА ГРУППЫ */
+    .sidebar-profile-group {
+        background: rgba(107, 91, 255, 0.25);
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.3;
+        border: 1px solid rgba(107, 91, 255, 0.4);
+        box-shadow: 0 4px 12px rgba(107, 91, 255, 0.2);
+        min-width: 150px;
+        text-align: center;
+        margin-top: 5px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Навигация в сайдбаре */
+    .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .sidebar-nav-card {
+        background: rgba(74, 74, 74, 0.8);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .sidebar-nav-card a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: background 0.2s;
+    }
+
+    .sidebar-nav-card a:hover {
+        background: rgba(85, 130, 255, 0.5);
+    }
+
+    .sidebar-nav-card a + a {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-nav-card a::after {
+        content: '›';
+        font-size: 1.25rem;
+        color: #9ca3af;
+    }
+
+    /* Скрываем десктопные элементы в сайдбаре на мобильном */
+    .sidebar .logo,
+    .sidebar-nav-desktop {
+        display: none;
+    }
+
+    .sidebar-mobile {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 99;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    /* Шапка на мобильном */
+    .header {
+        background: #38383A;
+        padding: 10px 12px;
+        gap: 8px;
+        border-radius: 24px;
+        margin: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        justify-content: space-between;
+    }
+
+    /* Поисковая строка всегда по центру */
+    .header-search-bar {
+        display: flex;
+        flex: 1;
+        justify-content: center;
+    }
+
+    .header-search-bar--open {
+        display: flex;
+    }
+
+    .header-search-input {
+        max-width: 100%;
+    }
+
+    /* На мобилке убираем кнопку-лупу и ФИО, оставляем только аватар */
+    .header-search-toggle,
+    .header-username {
+        display: none;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .header-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 24px;
+        height: 24px;
+        background: none;
+        border: none;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .burger span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: #fff;
+        border-radius: 1px;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .burger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Контент на мобильном */
+    .content {
+        padding: 0 16px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .content h1 {
+        display: none;
+    }
+
+    .content > p {
+        display: none;
+    }
+
+    /* Профиль на главной - МОБИЛЬНЫЙ с УВЕЛИЧЕННОЙ КАРТОЧКОЙ ГРУППЫ */
+    .profile-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0 25px;
+        background: transparent;
+        border: none;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6B5BFF 0%, #4A90D9 100%);
+        margin-bottom: 12px;
+    }
+
+    .profile-name {
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 2px;
+        line-height: 1.2;
+    }
+
+    .profile-role {
+        color: #6B5BFF;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        line-height: 1.2;
+    }
+
+    /* УВЕЛИЧЕННАЯ КАРТОЧКА ГРУППЫ НА ГЛАВНОЙ СТРАНИЦЕ */
+    .profile-group {
+        background: rgba(107, 91, 255, 0.25);
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.3;
+        border: 1px solid rgba(107, 91, 255, 0.4);
+        box-shadow: 0 4px 12px rgba(107, 91, 255, 0.2);
+        min-width: 150px;
+        text-align: center;
+        margin-top: 5px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Карточки меню - МОБИЛЬНЫЙ */
+    .menu-cards {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .menu-card {
+        background: rgba(74, 74, 74, 0.8);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .menu-card a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: background 0.2s;
+    }
+
+    .menu-card a:hover {
+        background: rgba(107, 91, 255, 0.2);
+    }
+
+    .menu-card a + a {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-card a::after {
+        content: '›';
+        font-size: 1.25rem;
+        color: #9ca3af;
+    }
+
+    /* Скрываем центральную карточку на мобильных */
+    .center-card {
+        display: none !important;
+    }
+
+    /* Отключаем анимации на мобильных */
+    .center-card-content {
+        animation: none;
+    }
+
+    .center-card-icon {
+        animation: none;
+    }
+
+    .sidebar-nav-desktop .sidebar-nav-card-d:hover {
+        transform: none;
+    }
+
+    .menu-card:hover {
+        transform: none;
+    }
+
+    .center-card-features .feature:hover {
+        transform: none;
+    }
+
+    .footer-cabinet:hover {
+        transform: none;
+    }
+}
+
+/* Десктоп версия */
+@media (min-width: 769px) {
+    .sidebar {
+        display: flex;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar .logo {
+        display: block;
+    }
+
+    .sidebar-nav-desktop {
+        display: flex;
+    }
+
+    .sidebar-mobile {
+        display: none !important;
+    }
+
+    .sidebar-overlay {
+        display: none !important;
+    }
+
+    .burger {
+        display: none;
+    }
+
+    /* Скрываем мобильные элементы профиля и меню на десктопе */
+    .profile-section {
+        display: flex !important;
+    }
+
+    .menu-cards {
+        display: grid !important;
+    }
+
+    /* Показываем центральную карточку только на ПК */
+    .center-card {
+        display: flex !important;
+    }
+
+    /* Скрываем дополнительные элементы внутри центральной карточки для ПК */
+    .center-card-icon,
+    .center-card-title,
+    .center-card-subtitle,
+    .center-card-features {
+        display: none;
+    }
+
+    /* Изменяем порядок отображения для ПК версии */
+    .content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .center-card {
+        order: 1;
+    }
+
+    .profile-section {
+        order: 2;
+    }
+
+    .menu-cards {
+        order: 3;
+    }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="my_command.css">
+    <link rel="stylesheet" href="meropriyatiya.css">
+    <title>IT.Команды</title>
+</head>
+<body>
+    <header class="header">
+        <a href="../glavnaya.html" class="header-logo" aria-label="На главную">
+            <img src="logo.png" alt="IT.Москва">
+        </a>
+        <nav class="header-nav header-nav-pc">
+            <div class="header-nav-dropdown">
+                <button type="button" class="header-nav-link" aria-expanded="false" aria-haspopup="true">
+                    Расписание <span class="header-nav-arrow">▼</span>
+                </button>
+                <div class="header-nav-dropdown-menu">
+                    <a href="#">Миллионщикова</a>
+                    <a href="#">Коломенская</a>
+                    <a href="#">Судостроительная</a>
+                    <a href="#">IT.Бирюлево</a>
+                    <a href="#">Проспект Вернадского</a>
+                    <a href="#">Очно-заочные</a>
+                    <a href="#">ЭВМ</a>
+                </div>
+            </div>
+            <a href="#" class="header-nav-link">Заказать справку</a>
+            <a href="#" class="header-nav-link">Доп. образование</a>
+            <a href="../meroptiyatiya.html" class="header-nav-link">Мероприятия</a>
+        </nav>
+        <div class="header-search-bar">
+            <input type="search" class="header-search-input" placeholder="Поиск по сайту...">
+        </div>
+        <div class="header-right">
+            <button class="header-search-toggle" type="button" aria-label="Поиск по сайту"></button>
+            <span class="header-username">Мастеров М.П.</span>
+            <div class="header-avatar"></div>
+        </div>
+    </header>
+
+    <!-- PC версия с сайдбаром -->
+    <div class="main-layout">
+        <!-- Левый сайдбар с навигацией -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <p class="welcome">
+                    <span>ДОБРО ПОЖАЛОВАТЬ В</span>
+                    <span>МИР МЕРОПРИЯТИЙ IT.МОСКВА</span>
+                </p>
+
+                <a href="../glavnaya.html" class="cabinet"><span class="chevron-l">&lt;</span> Личный кабинет</a>
+                <div class="cards">
+                    <a href="my_command.html" class="cartochka-hakatona">Моя команда<span class="chevron-r">></span></a>
+                    <a href="" class="card">Поиск участников <span class="chevron-r">></span></a>
+                    <a href="" class="card">Все команды <span class="chevron-r">></span></a>
+                </div>
+
+
+                <!-- Админ-панель (кнопка только для разработчика) -->
+                <div class="cards" id="admin-panel-launch" style="display: none; margin-top: 16px;">
+                    <a href="#" class="card admin-card" id="admin-panel-button">
+                        Админ-панель <span class="chevron-r">&gt;</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+<!-- Основной контент по центру -->
+    <!-- Мобильная версия с карточками -->
+    <div class="mobile-cards">
+        <p class="welcome">
+            <span>ДОБРО ПОЖАЛОВАТЬ В</span>
+            <span>МИР МЕРОПРИЯТИЙ IT.МОСКВА</span>
+        </p>
+        <a href="../meroptiyatiya.html" class="cabinet"><span class="chevron-l">&lt;</span> Мероприятия</a>
+        <!-- Сюда пойдут карточки с участниками команды-->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">IT.МОСКВА</div>
+            <p class="footer-slogan">Стань частью<br>умного города</p>
+            <div class="footer-links">
+                <a href="#">О проекте</a>
+                <a href="#">FAQ</a>
+                <a href="#">Сообщить об ошибке</a>
+            </div>
+            <hr>
+            <div class="footer-bottom">
+                <span>IT.MOCKBA © 2025</span>
+                <span>Все права защищены</span>
+            </div>
+        </div>
+    </footer>
+    <script src="../script.js"></script>
+    <script src="my_command_script.js"></script>
+</body>
+</html>
